@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{font-family:sans-serif;margin:16px;background:#fff8f0;color:#222}
+.item{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:14px;margin:10px 0;border-radius:12px}
+button{background:#fc8019;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:16px}
+#order{width:100%;margin-top:12px}
+</style>
+<h2>🍔 Hamari Dukaan</h2>
+<div id="list"></div>
+<button id="order">Order karo</button>
+<script>
+const MENU={Burger:80,Pizza:150,Coke:40},cart={};
+function draw(){
+  let total=0;
+  list.innerHTML="";
+  for(const [n,p] of Object.entries(MENU)){
+    total+=p*(cart[n]||0);
+    list.innerHTML+=`<div class="item"><span>${n} ₹${p} × ${cart[n]||0}</span><button onclick="add('${n}')">+</button></div>`;
+  }
+  order.textContent="Order karo ₹"+total;
+}
+function add(n){cart[n]=(cart[n]||0)+1;draw()}
+order.onclick=()=>{if(Object.keys(cart).length)Telegram.WebApp.sendData(JSON.stringify(cart))};
+Telegram.WebApp.expand();
+draw();
+</script>
